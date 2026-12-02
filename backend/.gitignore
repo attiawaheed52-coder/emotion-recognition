@@ -6,4 +6,8 @@ __pycache__/
 data/*.txt
 model/*
 !model/.gitkeep
+!model/weights.npz
+!model/vocab.json
+!model/labels.json
+!model/metrics.json
 .env

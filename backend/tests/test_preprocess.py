@@ -17,3 +17,8 @@ def test_encode_pads_and_marks_unknown_words():
 
 def test_encode_truncates_long_sentences():
     assert encode(['a b c d e f'], {'a': 2}, max_len=3).shape == (1, 3)
+
+
+def test_stopwords_file_keeps_negations():
+    from preprocess import STOP
+    assert 'the' in STOP and not ({'not', 'no', 'nor'} & STOP)

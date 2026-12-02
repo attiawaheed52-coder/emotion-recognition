@@ -1,18 +1,25 @@
 """Text cleaning and encoding, shared by training and the API."""
 import re
 from collections import Counter
+from pathlib import Path
 
-import nltk
 import numpy as np
-from nltk.corpus import stopwords
 
 PAD, OOV = 0, 1  # reserved word ids: padding and out-of-vocabulary
 _URL = re.compile(r'http\S+')
 _NON_LETTER = re.compile(r'[^a-z\s]')
+_STOP_FILE = Path(__file__).parent / 'stopwords_en.txt'
 
 
 def _load_stopwords():
-    """English stopwords, but keep negations because they flip the emotion."""
+    """English stopwords without the negations (not, no, nor), which flip emotion.
+
+    The list is bundled in stopwords_en.txt so the deployed API needs no NLTK
+    download. NLTK is only used as a fallback if the file is missing."""
+    if _STOP_FILE.exists():
+        return set(_STOP_FILE.read_text().split())
+    import nltk
+    from nltk.corpus import stopwords
     try:
         words = set(stopwords.words('english'))
     except LookupError:

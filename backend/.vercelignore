@@ -1,0 +1,6 @@
+data/
+tests/
+venv/
+.venv/
+model/emotion_model.keras
+__pycache__/

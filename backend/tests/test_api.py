@@ -40,3 +40,11 @@ def test_predict_unrecognizable_sentence(client):
 def test_predict_without_model(client):
     client.app.state.predictor = None
     assert client.post('/predict', json={'text': 'hi there'}).status_code == 503
+
+
+def test_root_and_vercel_cors(client):
+    assert client.get('/').json()['docs'] == '/docs'
+    res = client.get('/health', headers={'Origin': 'https://my-app.vercel.app'})
+    assert res.headers['access-control-allow-origin'] == 'https://my-app.vercel.app'
+    res = client.get('/health', headers={'Origin': 'https://evil.example.com'})
+    assert 'access-control-allow-origin' not in res.headers
